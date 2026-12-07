@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a Book – Das Schreibprogramm für Romane, die gross werden · von Crohniq</title>
+<meta name="description" content="Write a Book behält Ihren ganzen Roman im Blick: Figuren, Orte, Handlungsstränge und Spannung – vom ersten Kapitel bis zum fertigen Buch. Für den Mac. Kein Abo. Aus Solothurn.">
+<meta property="og:title" content="Write a Book – Romane, die gross werden">
+<meta property="og:description" content="Schreiben · Überblicken · Prüfen · Fertigstellen. Das Schreibprogramm für lange Romane am Mac.">
+<meta property="og:image" content="assets/shots/handlungsstraenge.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #0d1118;
+    --bg2: #161c27;
+    --card: rgba(255,255,255,0.055);
+    --card-strong: rgba(255,255,255,0.09);
+    --line: rgba(255,255,255,0.11);
+    --text: #f3efe7;
+    --muted: #b5aea3;
+    --gold: #d99e33;
+    --gold2: #f3cf6b;
+    --blue: #3b8fe8;
+    --green: #3fbf87;
+    --rose: #d4708f;
+    --violet: #9b7be0;
+    --radius: 22px;
+    --serif: "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 85% -10%, rgba(217,158,51,0.20), transparent 60%),
+      radial-gradient(900px 520px at -10% 25%, rgba(59,143,232,0.14), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 45%, #080b10);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: rgba(13,17,24,0.65); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+  nav img { width: 34px; height: 34px; }
+  nav .brand { font-family: var(--serif); font-weight: 700; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 12px; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
+  nav .links a { text-decoration: none; }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 16px; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #241703; box-shadow: 0 10px 30px rgba(217,158,51,0.35); }
+  .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+
+  /* Intro */
+  .intro { text-align: center; padding: 70px 24px 20px; }
+  .intro .icon { width: 132px; height: 132px; filter: drop-shadow(0 26px 50px rgba(0,0,0,0.55)); }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--gold2); background: rgba(217,158,51,0.12); border: 1px solid rgba(217,158,51,0.35); padding: 6px 14px; border-radius: 999px; margin-top: 18px; }
+  h1 { font-size: clamp(40px, 6.2vw, 68px); line-height: 1.05; margin: 20px auto 18px; letter-spacing: -1px; max-width: 900px; }
+  .grad { background: linear-gradient(90deg, var(--gold2), #f0a86a 55%, #e58fb0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 auto; }
+  .pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .pills span { padding: 8px 15px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; justify-content: center; }
+  .meta { margin-top: 18px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  .meta span::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+  /* Bilder */
+  .shot { margin: 50px auto 0; max-width: 1180px; padding: 0 24px; }
+  .frame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,0.6); background: #11151c; }
+  .frame .bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03); }
+  .frame .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .frame img { display: block; width: 100%; height: auto; }
+
+  /* Abschnitte */
+  section { padding: 76px 0; }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.5px; margin: 0 0 14px; line-height: 1.15; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 740px; margin: 0 0 40px; }
+  .center { text-align: center; }
+  .center.sub { margin-left: auto; margin-right: auto; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: background .2s ease, transform .2s ease; }
+  .card:hover { background: var(--card-strong); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; margin-bottom: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Premium-Funktionen im Wechsel Text/Bild */
+  .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: center; margin-bottom: 80px; }
+  .feature:last-child { margin-bottom: 0; }
+  .feature.flip > :first-child { order: 2; }
+  @media (max-width: 960px) { .feature, .feature.flip { grid-template-columns: 1fr; gap: 24px; } .feature.flip > :first-child { order: 0; } }
+  .feature h3 { font-size: clamp(26px, 3vw, 34px); margin: 10px 0 12px; line-height: 1.15; }
+  .feature p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+  .crown { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--gold2); background: rgba(217,158,51,0.12); border: 1px solid rgba(217,158,51,0.35); border-radius: 999px; padding: 4px 12px; letter-spacing: .3px; }
+  .feature ul { margin: 0; padding-left: 0; list-style: none; color: var(--muted); }
+  .feature li { margin: 6px 0; padding-left: 24px; position: relative; }
+  .feature li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+  /* Geschichte */
+  .story { max-width: 760px; margin: 0 auto; font-family: var(--serif); font-size: 21px; line-height: 1.7; color: #e9e3d8; }
+  .story p { margin: 0 0 20px; }
+  .story .sig { font-style: italic; color: var(--gold2); text-align: right; }
+
+  /* Privat */
+  .privacy { background: linear-gradient(135deg, rgba(63,191,135,0.14), rgba(59,143,232,0.10)); border: 1px solid var(--line); border-radius: 28px; padding: 42px; display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; }
+  @media (max-width: 760px) { .privacy { grid-template-columns: 1fr; } }
+  .privacy .shield { font-size: 66px; }
+  .privacy ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+  .privacy li { margin: 6px 0; }
+
+  /* Preis */
+  .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+  @media (max-width: 760px) { .pricing { grid-template-columns: 1fr; } }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; }
+  .price.best { border-color: rgba(217,158,51,0.65); box-shadow: 0 24px 60px rgba(217,158,51,0.16); background: linear-gradient(180deg, rgba(217,158,51,0.09), var(--card)); }
+  .price h3 { margin: 0; font-size: 24px; display: flex; align-items: center; gap: 8px; }
+  .price .amount { font-size: 44px; font-weight: 700; margin: 10px 0 2px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  .price .once { color: var(--muted); font-size: 15px; }
+  .price ul { padding-left: 0; list-style: none; color: var(--muted); margin: 20px 0 26px; flex: 1; }
+  .price li { margin: 8px 0; padding-left: 26px; position: relative; }
+  .price li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .price li.k::before { content: "👑"; font-size: 13px; top: 2px; }
+  .price .btn { justify-content: center; }
+  .trial { text-align: center; color: var(--muted); margin-top: 26px; font-size: 16px; }
+
+  /* Fragen */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  details p { color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer img { width: 28px; height: 28px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  .swiss { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-left: auto; }
+  .swiss b { background: #e5262d; color: #fff; border-radius: 4px; padding: 0 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">Write a Book</a>
+    <div class="links">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#premium">Premium</a>
+      <a href="#privat">Ihr Manuskript</a>
+      <a href="#preis">Preis</a>
+      <a href="#fragen">Fragen</a>
+      <a href="https://www.crohniq.ch" style="color:var(--gold2)">crohniq.ch</a>
+    </div>
+  </div>
+</nav>
+
+<section class="intro">
+  <img class="icon" src="assets/icon.png" alt="App-Symbol von Write a Book">
+  <div><span class="eyebrow">Für den Mac · aus Solothurn</span></div>
+  <h1>Ihr Roman wird gross. <span class="grad">Sie behalten den Überblick.</span></h1>
+  <p class="lead">Write a Book ist das Schreibprogramm für lange Romane. Es weiss, wer in welchem Kapitel auftritt, wo Ihre Geschichte spielt und wo die Spannung trägt – damit Sie sich aufs Erzählen konzentrieren können.</p>
+  <div class="pills">
+    <span>✍️ Schreiben</span><span>👥 Figuren</span><span>🗺️ Orte</span><span>🧵 Handlungsstränge</span><span>🔍 Lektorat</span><span>📖 Fertiges Buch</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#preis">Bald erhältlich – ab 3 €</a>
+    <a class="btn ghost" href="#funktionen">Was die App kann</a>
+  </div>
+  <div class="meta">
+    <span>14 Tage alles gratis testen</span>
+    <span>Einmal kaufen, kein Abo</span>
+    <span>Ihr Text bleibt auf Ihrem Mac</span>
+  </div>
+</section>
+
+<div class="shot">
+  <div class="frame">
+    <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
+    <img src="assets/shots/schreiben.jpg" alt="Write a Book: links die Kapitel, in der Mitte die Buchseite, rechts der Schreibpartner">
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="center">Warum es diese App gibt</h2>
+    <div class="story">
+      <p>Ich schreibe seit Jahren an einem Roman. Irgendwann waren es über 200'000 Wörter in 87 Kapiteln – und ich wusste nicht mehr sicher, wo eine Figur zuletzt auftrat oder an welcher Stelle die Geschichte an Kraft verliert.</p>
+      <p>Die gängigen Programme halfen mir dabei nicht, oder sie wollten mein Manuskript auf ihren Servern. Also habe ich mir das Werkzeug gebaut, das ich selbst brauchte. Write a Book ist an einem echten Buch entstanden.</p>
+      <p class="sig">– Oliver Krohn, Solothurn</p>
+    </div>
+  </div>
+</section>
+
+<section id="funktionen">
+  <div class="wrap">
+    <h2>Alles, was ein Buch braucht</h2>
+    <p class="sub">Vom ersten Satz bis zum fertigen E-Book. Ruhig, übersichtlich – und gebaut für Geschichten mit vielen Kapiteln.</p>
+    <div class="grid">
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.18)">✍️</div><h3>Schreiben wie auf Papier</h3><p>Eine ruhige Buchseite in der Mitte, Teile und Kapitel links. Alles wird sofort gespeichert – Sie verlieren nie wieder einen Satz.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(59,143,232,.18)">📥</div><h3>Umzug ohne Abtippen</h3><p>Holen Sie Ihr Manuskript aus Word, RTF oder Text herein. Teile und Kapitel werden automatisch erkannt.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(63,191,135,.18)">📖</div><h3>Vom Manuskript zum Buch</h3><p>Als PDF, E-Book, Word oder Webseite – mit Cover, Inhaltsverzeichnis, Nachwort und Rückseite.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(155,123,224,.2)">👓</div><h3>Leseansicht</h3><p>Sehen Sie Ihr Kapitel so, wie es später gedruckt aussieht – im gewählten Buchformat und Ihrer Schrift.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(212,112,143,.2)">📏</div><h3>Lesbarkeit pro Kapitel</h3><p>Ein einfacher Wert zeigt, wie leicht sich ein Kapitel liest, und warnt vor zu langen Absätzen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(255,255,255,.1)">🛟</div><h3>Immer gesichert</h3><p>Automatische Sicherungen auf Ihrem Mac. Ein versehentlich gelöschtes Buch holen Sie mit zwei Klicks zurück.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="premium" style="padding-top:30px">
+  <div class="wrap">
+    <h2 class="center">Premium <span style="font-size:.8em">👑</span> – Ihr Lektorat am Mac</h2>
+    <p class="sub center">Die Zusatzfunktionen mit der kleinen Krone helfen Ihnen, Ihre Geschichte zu durchschauen. Sie laufen mit Apple Intelligence direkt auf Ihrem Mac.</p>
+
+    <div class="feature">
+      <div>
+        <span class="crown">👑 Premium</span>
+        <h3>Protagonisten und Orte</h3>
+        <p>Wer ist diese Figur, wann tritt sie auf, wie verändert sie sich? Write a Book führt für Sie ein Register aller Figuren und Schauplätze – und ergänzt es, während Sie schreiben.</p>
+        <ul><li>Steckbrief und Entwicklung jeder Figur</li><li>Alle Orte Ihrer Geschichte auf einen Blick</li><li>Ein Klick zeigt, in welchen Kapiteln sie vorkommen</li></ul>
+      </div>
+      <div class="frame"><img src="assets/shots/protagonisten.jpg" alt="Register der Protagonisten mit Charakterentwicklung" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <span class="crown">👑 Premium</span>
+        <h3>Handlungsstränge</h3>
+        <p>Für jedes Kapitel sehen Sie Szenen, Figuren, Orte und die Spannung. So erkennen Sie sofort, wo Ihre Geschichte trägt – und wo sie durchhängt.</p>
+        <ul><li>Jede Figur und jeder Ort als eigener Faden</li><li>Spannungsverlauf über das ganze Buch</li><li>Aktualisiert sich nach jeder Schreibpause von selbst</li></ul>
+      </div>
+      <div class="frame"><img src="assets/shots/handlungsstraenge.jpg" alt="Handlungsstränge mit Figuren, Orten und Spannung pro Kapitel" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <span class="crown">👑 Premium</span>
+        <h3>Szenario-Werkstatt</h3>
+        <p>„Was wäre, wenn …?“ Spielen Sie andere Wendungen durch, bevor Sie sich festlegen. Die Werkstatt entwickelt Möglichkeiten und sagt ehrlich, welche Ihr Buch wirklich besser macht.</p>
+        <ul><li>Alternative Verläufe für jedes Kapitel</li><li>Ehrliche Einschätzung jeder Idee</li><li>Sie entscheiden, was ins Buch kommt</li></ul>
+      </div>
+      <div class="frame"><img src="assets/shots/szenarien.jpg" alt="Szenario-Werkstatt: alternative Handlungen entwickeln und prüfen" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <span class="crown">👑 Premium</span>
+        <h3>Lektorats-Buddy</h3>
+        <p>Ein aufmerksamer Mitleser: Er findet Tippfehler, Stolperstellen, Widersprüche bei Namen und Zeiten und sagt Ihnen, wo die Spannung nachlässt.</p>
+        <ul><li>Fehler, Stil und Folgefehler</li><li>Korrektur mit einem Klick übernehmen</li><li>Prüft nur, was sich geändert hat</li></ul>
+      </div>
+      <div class="frame"><img src="assets/shots/buddy.jpg" alt="Lektorats-Buddy mit Befunden und Korrekturvorschlägen" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.18)">💬</div><h3>Ein Lektor im Gespräch <span class="crown" style="font-size:11px;padding:2px 8px;vertical-align:middle">👑</span></h3><p>Besprechen Sie Ihr Buch mit einem KI-Schreibpartner, der Ihr Manuskript kennt. Er macht Vorschläge – Sie entscheiden, was bleibt. Ganz freiwillig, mit einem Anbieter Ihrer Wahl.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(59,143,232,.18)">⌚️</div><h3>Geschützt öffnen</h3><p>Auf Wunsch öffnet sich die App erst nach Ihrer Freigabe – mit der Apple Watch, Touch ID, Ihrem Mac-Passwort oder „Mit Apple anmelden“.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="privat">
+  <div class="wrap">
+    <div class="privacy">
+      <div class="shield">🔒</div>
+      <div>
+        <h2>Ihr Manuskript gehört Ihnen</h2>
+        <p class="sub" style="margin-bottom:0">Es liegt auf Ihrem Mac – nicht auf unseren Servern. Wir haben gar keine.</p>
+        <ul>
+          <li>Kein Crohniq-Konto, keine Werbung, keine Tracker. Wir sehen Ihren Text nie.</li>
+          <li>Figuren, Orte, Handlungsstränge und Buddy arbeiten mit Apple Intelligence direkt auf Ihrem Mac.</li>
+          <li>Den KI-Chat nutzen Sie nur, wenn Sie wollen – dann geht der nötige Text an den Anbieter, den Sie selbst wählen.</li>
+          <li>Automatische Sicherungen auf Ihrem Mac, auf Wunsch zusätzlich in Ihrem eigenen Online-Speicher.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preis">
+  <div class="wrap">
+    <h2 class="center">Preis</h2>
+    <p class="sub center">Einmal kaufen, für immer nutzen. Kein Abo.</p>
+    <div class="pricing">
+      <div class="price">
+        <h3>Basis</h3>
+        <div class="amount">3 €</div>
+        <div class="once">einmalig</div>
+        <ul>
+          <li>Bücher, Teile und Kapitel schreiben und ordnen</li>
+          <li>Import aus Word, RTF und Text</li>
+          <li>Export als PDF, E-Book, Word und Webseite</li>
+          <li>Leseansicht, Lesbarkeit und Sicherungen</li>
+          <li>Geschützt öffnen mit Apple Watch oder Touch ID</li>
+        </ul>
+        <a class="btn ghost" href="https://crohniq.ch/app.php?id=write-my-book#kaufen">Bald erhältlich</a>
+      </div>
+      <div class="price best">
+        <h3>Premium <span>👑</span></h3>
+        <div class="amount">29,99 €</div>
+        <div class="once">einmalig</div>
+        <ul>
+          <li>Alles aus Basis</li>
+          <li class="k">Protagonisten und Orte</li>
+          <li class="k">Handlungsstränge mit Spannungsverlauf</li>
+          <li class="k">Szenario-Werkstatt</li>
+          <li class="k">Lektorats-Buddy</li>
+          <li class="k">KI-Schreibpartner im Gespräch</li>
+          <li class="k">Fortsetzungsroman planen</li>
+        </ul>
+        <a class="btn primary" href="https://crohniq.ch/app.php?id=write-my-book#kaufen">Bald erhältlich</a>
+      </div>
+    </div>
+    <p class="trial">Erst 14 Tage alles gratis ausprobieren. Auch ohne Kauf bleiben Ihre Bücher lesbar und exportierbar.</p>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap">
+    <h2>Fragen</h2>
+    <details><summary>Was brauche ich dafür?</summary><p>Einen Mac mit macOS 27 oder neuer. Für Figuren, Orte, Handlungsstränge und Buddy einen Mac, auf dem Apple Intelligence eingeschaltet ist. Die App ist auf Deutsch.</p></details>
+    <details><summary>Schreibt die App mein Buch?</summary><p>Nein – und das ist Absicht. Write a Book ist Ihr Lektor und Mitdenker. Jeder Vorschlag wird Ihnen gezeigt, und Sie entscheiden, ob er ins Buch kommt.</p></details>
+    <details><summary>Kann ich mein bestehendes Manuskript übernehmen?</summary><p>Ja. Öffnen Sie es einfach aus Word, RTF oder Text. Write a Book erkennt Teile und Kapitel. Auch aus Reedsy klappt der Umzug über den Word-Export.</p></details>
+    <details><summary>Was ist der Unterschied zwischen Basis und Premium?</summary><p>Mit Basis schreiben, ordnen, importieren und exportieren Sie Ihr Buch. Premium – erkennbar an der kleinen Krone – bringt die Helfer für den Überblick dazu: Protagonisten, Orte, Handlungsstränge, Szenario-Werkstatt und Lektorats-Buddy. Von Basis können Sie jederzeit auf Premium wechseln.</p></details>
+    <details><summary>Kostet der KI-Chat extra?</summary><p>Der Chat ist freiwillig. Wenn Sie ihn nutzen, wählen Sie selbst einen Anbieter und bezahlen ihn direkt – je nachdem, wie viel Sie damit arbeiten. Alles andere läuft ohne Zusatzkosten auf Ihrem Mac.</p></details>
+    <details><summary>Was passiert nach der Testphase?</summary><p>Ihre Bücher bleiben in jedem Fall erhalten, lesbar und exportierbar. Zum Weiterschreiben wählen Sie Basis oder Premium – einmal bezahlt, kein Abo.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <span>© 2026 <a href="https://www.crohniq.ch">Crohniq</a> · Write a Book</span>
+    <a href="https://www.crohniq.ch">www.crohniq.ch</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="support.html">Hilfe</a>
+    <a href="impressum.html">Impressum</a>
+    <span class="swiss"><b>+</b> Gemacht in Solothurn für den Mac</span>
+  </div>
+</footer>
+
+</body>
+</html>
